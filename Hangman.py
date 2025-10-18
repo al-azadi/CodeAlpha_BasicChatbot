@@ -4,43 +4,43 @@ WORD_LIST = ["sifat", "labib", "jakob", "mamun", "tasin"]
 
 HANGMAN_PICS = [
     """
-     +---+
+     !---+
          |
          |
          |
         ===""",
     """
-     +---+
+     !---+
      O   |
          |
          |
         ===""",
     """
-     +---+
+     !---+
      O   |
      |   |
          |
         ===""",
     """
-     +---+
+     !---+
      O   |
     /|   |
          |
         ===""",
     """
-     +---+
+     !---+
      O   |
     /|\  |
          |
         ===""",
     """
-     +---+
+     !---+
      O   |
     /|\  |
     /    |
         ===""",
     """
-     +---+
+     !---+
      O   |
     /|\  |
     / \  |
@@ -53,7 +53,7 @@ def choose_word():
     return random.choice(WORD_LIST).lower()
 
 def display_state(secret_word, guessed_letters, wrong_guesses):
-    revealed = " ".join([c if c in guessed_letters else "_" for c in secret_word])
+    revealed = " ".join([a if a in guessed_letters else "_" for a in secret_word])
     print(HANGMAN_PICS[len(wrong_guesses)])
     print("Word: ", revealed)
     print("Guessed letters:", " ".join(sorted(guessed_letters)))
@@ -68,11 +68,11 @@ def play():
     while True:
         display_state(secret, guessed, wrongs)
 
-        if all(c in guessed for c in secret):
+        if all(a in guessed for a in secret):
             print("🎉 You won! The word was:", secret)
             break
         if len(wrongs) >= MAX_WRONG:
-            print("💀 You lost. The word was:", secret)
+            print("💀 You lost. The word was: ", secret)
             break
 
         guess = input("Enter a letter (or full word to guess): ").strip().lower()
@@ -93,7 +93,6 @@ def play():
                 wrongs.append(guess)
                 print("Wrong guess!\n")
         else:
-            # player tries to guess whole word
             if guess == secret:
                 print("🎉 Correct! You guessed the whole word:", secret)
                 break
