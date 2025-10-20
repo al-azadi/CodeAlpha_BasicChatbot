@@ -1,4 +1,3 @@
-# stock_tracker.py
 import csv
 import os
 
